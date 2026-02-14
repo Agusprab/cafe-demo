@@ -31,7 +31,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Menu */}
-        <div className="hidden space-x-8 md:flex">
+        <div className="hidden space-x-8 lg:flex">
           {navLinks.map((link) => (
             <Link
               key={link.name}
@@ -46,7 +46,8 @@ export default function Navbar() {
         {/* Mobile menu button */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="text-zinc-600 md:hidden"
+          className="rounded-md p-2 text-zinc-900 hover:bg-zinc-100 focus:outline-none lg:hidden"
+          aria-label="Menu"
         >
           <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             {isOpen ? (
@@ -60,14 +61,14 @@ export default function Navbar() {
 
       {/* Mobile Menu Overlay */}
       {isOpen && (
-        <div className="border-b border-zinc-100 bg-white py-4 md:hidden">
-          <div className="flex flex-col space-y-4 px-6 text-center">
+        <div className="absolute top-full left-0 w-full border-b border-zinc-100 bg-white shadow-xl animate-in fade-in slide-in-from-top-2 duration-200 lg:hidden">
+          <div className="flex flex-col space-y-1 px-4 py-4">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="text-sm font-medium text-zinc-600 transition-colors hover:text-amber-600"
+                className="rounded-lg px-4 py-3 text-base font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-amber-600"
               >
                 {link.name}
               </Link>

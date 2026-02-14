@@ -53,18 +53,18 @@ export default function GalleryPage() {
             <div 
               key={img.id} 
               className="relative aspect-4/5 rounded-2xl bg-zinc-100 overflow-hidden group"
-              data-aos="zoom-in"
-              data-aos-delay={index * 50}
+              data-aos={index % 2 === 0 ? "fade-up" : "fade-down"}
+              data-aos-delay={(index % 4) * 100}
             >
                <Image
                   src={`/images/galeri-${img.id}.${img.ext}`}
                   alt={`Gallery Image ${img.id}`}
                   fill
                   sizes="(max-width: 768px) 50vw, 25vw"
-                  className="object-cover transition-transform group-hover:scale-110"
+                  className="object-cover transition-transform duration-500 group-hover:scale-110"
                />
                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
-                  <span className="text-white text-xs font-bold uppercase">View Large</span>
+                  <span className="text-white text-xs font-bold uppercase tracking-widest">View Concept</span>
                </div>
             </div>
           ))}

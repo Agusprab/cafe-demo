@@ -55,10 +55,10 @@ export default function MenuPage() {
             <div 
               key={item.id} 
               className="group flex items-center gap-6 border-b border-zinc-100 pb-6 transition-colors hover:border-amber-200"
-              data-aos="fade-up"
-              data-aos-delay={index * 50}
+              data-aos={index % 2 === 0 ? "fade-right" : "fade-left"}
+              data-aos-delay={(index % 4) * 100}
             >
-              <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-zinc-100">
+              <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-zinc-100" data-aos="zoom-in" data-aos-delay={(index % 4) * 100 + 200}>
                 <Image
                   src={item.image}
                   alt={item.name}

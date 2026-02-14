@@ -111,13 +111,13 @@ export default function WeddingPage() {
 
       {/* FAQ Placeholder */}
       <section className="py-24 px-6 max-w-4xl mx-auto">
-        <h2 className="text-3xl font-bold text-center mb-16">Frequently Asked Questions</h2>
+        <h2 className="text-3xl font-bold text-center mb-16" data-aos="fade-up">Frequently Asked Questions</h2>
         <div className="space-y-8">
           {[
             { q: "Is outdoor seating available?", a: "Yes, we have a beautiful semi-outdoor area perfect for ceremonies." },
             { q: "Can we bring our own catering?", a: "We prioritize our in-house catering to ensure quality, but custom menus are available." }
-          ].map(faq => (
-            <div key={faq.q}>
+          ].map((faq, idx) => (
+            <div key={faq.q} data-aos="fade-up" data-aos-delay={idx * 100}>
               <h4 className="font-bold text-xl mb-2">{faq.q}</h4>
               <p className="text-zinc-600">{faq.a}</p>
             </div>
